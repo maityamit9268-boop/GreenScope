@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenScope</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mediaQueries.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100..900;1,100..900&family=Oxygen:wght@300;400;700&family=Signika:wght@300..700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <nav class="nav-bar">
+        <div class="brand">
+              <img id="logo" src="Images/svg/sprout.svg" alt="">
+            <h3 id="webname"> GreenScope</h3>
+        </div>
+
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="favourites.html">Favourites</a>
+            <a href="index.html#faq-section">FAQs</a>
+            <a href="index.html#about-section">About</a>
+        </div>
+        <div class="nav-right">
+            <div id="account">
+                <img src="Images/svg/circle-user-round.svg" alt="">
+            </div>
+
+            <div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="back">
+        <button class="backBtn" onclick="history.back()">
+            <img src="Images/svg/move-left.svg" alt="">
+        </button>
+
+        <h2 id="formTitle">Welcome to GreenScope</h2>
+        <p id="formTitlePara">Here, you can create an account or login if you already have an account</p>
+
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button id="register-tab">Register</button>
+                <button id="login-tab">Login</button>
+            </div>
+
+            <div id="nameContainer">
+                <h4 class="auth-heading">Name</h4>
+                <input id="name" type="text" placeholder="Name">
+            </div>
+
+            <h4 class="auth-heading">Email</h4>
+            <input id="email" type="email" placeholder="Email">
+
+            <h4 class="auth-heading">Password</h4>
+            <input id="password" type="password" placeholder="Password">
+
+            <button id="submitBtn"></button>
+
+
+            <p>
+                <span id="switchText">Don't have an account?</span>
+                <button id="state-change">Create Account</button>
+            </p>
+
+            <p id="message"></p>
+
+        </div>
+
+        <script>
+
+            const authTabs = document.querySelector(".auth-tabs");
+            const name = document.getElementById("name");
+            const email = document.getElementById("email");
+            const password = document.getElementById("password");
+            const registerTab = document.getElementById("register-tab");
+            const loginTab = document.getElementById("login-tab");
+            const nameContainer = document.getElementById("nameContainer");
+            const submitBtn = document.getElementById("submitBtn");
+            const switchText = document.getElementById("switchText");
+            const stateChange = document.getElementById("state-change");
+            const message = document.getElementById("message");
+
+            let isLogin = false;
+
+            authentication();
+
+            function authentication() {
+                if (isLogin) {
+                    authTabs.classList.add("login-active");
+                    nameContainer.style.display = "none";
+                    submitBtn.textContent = "Login";
+                    switchText.textContent = "Don't have an account?";
+                    stateChange.textContent = "Create Account";
+                    stateChange.style.width = "110px"
+                    email.value = "";
+                    password.value = "";
+
+
+
+                } else {
+                    authTabs.classList.remove("login-active");
+                    nameContainer.style.display = "block";
+                    submitBtn.textContent = "Register";
+                    switchText.textContent = "Already have an account?";
+                    stateChange.textContent = "Login";
+                    name.value = "";
+                    email.value = "";
+                    password.value = "";
+                }
+
+                message.textContent = "";
+
+            }
+
+            registerTab.addEventListener("click", () => {
+                isLogin = false;
+                authentication();
+            });
+
+            loginTab.addEventListener("click", () => {
+                isLogin = true;
+                authentication();
+            });
+
+            stateChange.addEventListener("click", () => {
+                isLogin = !isLogin;
+                authentication();
+            })
+
+            submitBtn.addEventListener("click", async () => {
+                const email = document.getElementById("email").value;
+                const password = document.getElementById("password").value;
+
+                let requestData = {
+                    email,
+                    password
+                };
+
+                let endpoint = "/login";
+                if (!isLogin) {
+                    const name = document.getElementById("name").value;
+                    requestData.name = name;
+                    endpoint = "/register";
+                }
+
+                try {
+                    const response = await fetch(
+                        `http://localhost:5000${endpoint}`,
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify(requestData)
+                        }
+                    );
+
+                    const data = await response.json();
+                    if (response.ok && isLogin) {
+                        localStorage.setItem("loggedInUser", data.email);
+                        message.textContent = data.message;
+                        setTimeout(() => {
+                            window.location.href = "index.html";
+                        }, 1000);
+
+                    } else if (response.ok && !isLogin) {
+                        isLogin = true;
+                        authentication();
+
+                    } else {
+                        message.textContent = data.message;
+                    }
+
+
+                } catch (error) {
+                    console.error("Request error:", error);
+                    message.textContent = "Unable to connect to server.";
+                }
+
+            });
+
+        </script>
+
+        <script src="JavaScript/app.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore plants</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mediaQueries.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100..900;1,100..900&family=Oxygen:wght@300;400;700&family=Signika:wght@300..700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <nav class="nav-bar">
+        <div class="brand">
+            <img id="logo" src="Images/svg/sprout.svg" alt="">
+            <h3 id="webname"> GreenScope </h3>
+        </div>
+
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="favourites.html">Favourites</a>
+            <a href="index.html#faq-section">FAQs</a>
+            <a href="index.html#about-section">About</a>
+        </div>
+
+        <div class="nav-right">
+            <div id="account">
+                <img src="Images/svg/circle-user-round.svg" alt="">
+            </div>
+        </div>
+
+    </nav>
+
+    <main>
+        <div class="back">
+
+            <button class="backBtn" onclick="history.back()">
+                <img src="Images/svg/move-left.svg" alt="back">
+            </button>
+        </div>
+
+        <div id="loader" class="loader">
+            <div class="spinner"></div>
+            <p>Searching for plants...</p>
+        </div>
+
+        <section class="plant-grid" id="plant-container">
+
+        </section>
+
+        <footer class="end" id="about-section">
+            <div class="about">
+                <h3>About GreenScope</h3>
+
+                <p>GreenScope is a plant discovery and identification platform designed to make exploring plants
+                    simple and accessible. Users can search for plants by name, identify plants using images, and
+                    explore detailed information about their characteristics, growth requirements, distribution, and
+                    other botanical details.</p>
+
+                <p>Our goal is to make discovering new plants an enjoyable and informative experience for
+                    everyone.Whether you're curious about a plant you've come across or looking to learn more about
+                    a species, GreenScope makes it easier to discover, explore, and keep track of the plants you're
+                    interested in.</p>
+            </div>
+
+            <div class="support">
+                <h3>Support</h3>
+                <p>If you have any questions or need assistance, please contact our support on this email:
+                    support@greenscope.com</p>
+            </div>
+
+        </footer>
+
+    </main>
+
+    <script src="JavaScript/search.js"></script>
+    <script src="JavaScript/app.js"></script>
+    
+</body>
+
+</html>

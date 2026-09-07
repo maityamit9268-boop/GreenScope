@@ -1,0 +1,249 @@
+@media (max-width: 900px) {
+.body {
+    background-color: rgb(255, 238, 217);
+}
+
+    .nav-bar {
+        height: 60px;
+        padding: 14px 10px;
+        flex-wrap: nowrap;
+        position: relative;
+    }
+
+    .brand {
+        order: 2;
+        margin-left: 10px;
+    }
+
+    .nav-right {
+        order: 3;
+        margin-left: auto;
+    }
+
+    .nav-bar .links {
+        display: none;
+    }
+
+    .menu-toggle {
+        order: 1;
+        display: flex;
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 35px;
+        height: 35px;
+        margin-left: 0;
+        padding: 8px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.09);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        z-index: 25;
+    }
+
+    .nav-bar.open .links {
+        display: flex;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        width: min(280px, 82vw);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px 16px;
+        background: rgba(17, 24, 39, 0.42);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 16px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+        z-index: 20;
+        transform: translateX(0);
+        opacity: 1;
+        animation: slideInMenu 0.28s ease;
+    }
+
+    @keyframes slideInMenu {
+        from {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .links a {
+        font-size: 25px;
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 8px;
+        color: rgba(255, 255, 255, 0.96);
+    }
+
+    .links a:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+    }
+
+    .hero-section {
+        flex-direction: column;
+        gap: 20px;
+        padding: 30px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-image {
+        display: none;
+        width: 100%;
+        max-width: 480px;
+        height: auto;
+    }
+
+    .hero-action {
+        display: flex;
+    }
+
+    #plant-search {
+        width: 85%;
+        height: 40px;
+    }
+
+    #image-preview {
+        height: 110px;
+        width: 110px;
+    }
+
+    #identify-btn {
+        height: 45px;
+    }
+
+    .questionAnswer-section {
+        width: min(90%, 700px);
+    }
+
+    .plant-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #favorites-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .auth-container {
+        width: min(90%, 420px);
+    }
+
+    .details-1 {
+        grid-template-columns: 1fr;
+    }
+
+    .back {
+        display: block;
+        margin: 12px 10px;
+        padding: 5px;
+    }
+
+    .backBtn {
+        display: none;
+    }
+
+
+    .nav-bar {
+        margin: 10px 10px 5px;
+    }
+
+    .brand {
+        padding-left: 0;
+    }
+
+    #pop-container .plant-card,
+    #history-container .plant-card {
+        width: 230px;
+    }
+
+    .end {
+        height: auto;
+        padding-bottom: 20px;
+    }
+
+    .plant-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #favorites-container {
+        grid-template-columns: 1fr;
+    }
+
+    .name h1 {
+        font-size: 26px;
+    }
+
+    .plant-img img {
+        margin: 10px auto;
+        float: none;
+    }
+
+    .auth-container {
+        width: calc(100% - 30px);
+        height: auto;
+        padding: 20px;
+    }
+
+    #name,
+    #email,
+    #password {
+        width: 100%;
+    }
+
+    .auth-tabs {
+        gap: 10px;
+    }
+
+    #plant-image {
+        margin: 10px 10px;
+        max-height: 370px;
+        max-width: 370px;
+        object-fit: cover;
+    }
+
+    .delete-favorite {
+        right: 56px;
+        bottom: 65px;
+    }
+
+    .menu-btn {
+        height: 50px;
+        width: 80px;
+    }
+
+    .logout-btn {
+        font-size: 18px;
+        height: 40px;
+        width: 70px;
+    }
+
+    .loginMenu-btn {
+        height: 50px;
+        width: 120px;
+    }
+
+    .loginBtn {
+        height: 40px;
+        width: 110px;
+    }
+
+}
+
+@media (min-width: 901px) {
+    .menu-toggle {
+        display: none;
+    }
+}
