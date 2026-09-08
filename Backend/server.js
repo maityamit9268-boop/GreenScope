@@ -12,7 +12,7 @@ const multer = require("multer");
 const bcrypt = require("bcrypt");
 const upload = multer({ dest: path.join(__dirname, "uploads") });
 const app = express();
-const User = require("./models/User");
+const User = require("./models/user");
 const PopularPlant = require("./models/popularPlants");
 const fs = require("fs");
 
