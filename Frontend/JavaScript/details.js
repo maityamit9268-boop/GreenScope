@@ -12,7 +12,7 @@ async function loadPlantDetails() {
     try {
         // Ask our backend for the plant details
         const response = await fetch(
-            `http://localhost:5000/plants/${encodeURIComponent(plantName)}`
+            `/plants/${encodeURIComponent(plantName)}`
         );
 
         const details = await response.json();
@@ -570,7 +570,7 @@ async function syncFavoriteState() {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/favorites/${encodeURIComponent(email)}`
+            `/favorites/${encodeURIComponent(email)}`
         );
 
         const data = await response.json();
@@ -601,7 +601,7 @@ favoriteButton.addEventListener("click", async (event) => {
     const currentPlantId = String(finalDetails.id);
     try {
         if (!isFavorite) {
-            const response = await fetch("http://localhost:5000/favorites", {
+            const response = await fetch("/favorites", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -626,7 +626,7 @@ favoriteButton.addEventListener("click", async (event) => {
             }
 
         } else {
-            const response = await fetch("http://localhost:5000/favorites", {
+            const response = await fetch("/favorites", {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json"

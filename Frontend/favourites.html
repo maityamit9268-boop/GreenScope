@@ -99,7 +99,7 @@
 
             try {
                 const response = await fetch(
-                    `http://localhost:5000/favorites/${encodeURIComponent(email)}`
+                    `/favorites/${encodeURIComponent(email)}`
                 );
                 const data = await response.json();
 
@@ -137,7 +137,7 @@
                         try {
 
                             const response = await fetch(
-                                "http://localhost:5000/favorites",
+                                "/favorites",
                                 {
                                     method: "DELETE",
                                     headers: {

@@ -49,7 +49,7 @@ if (popularContainer) {
     async function loadPopularPlants() {
         try {
             const response =
-                await fetch("http://localhost:5000/popular-plants");
+                await fetch("/popular-plants");
 
             if (!response.ok) {
                 throw new Error("Could not load popular plants");
@@ -143,7 +143,7 @@ if (historyContainer && searchButton && imageInput && identifyBtn) {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/history?email=${encodeURIComponent(email)}`
+                `/history?email=${encodeURIComponent(email)}`
             );
 
             const data = await response.json();
@@ -260,7 +260,7 @@ if (historyContainer && searchButton && imageInput && identifyBtn) {
         const formData = new FormData();
         formData.append("image", file);
 
-        const response = await fetch("http://localhost:5000/identify", {
+        const response = await fetch("/identify", {
             method: "POST",
             body: formData
         });

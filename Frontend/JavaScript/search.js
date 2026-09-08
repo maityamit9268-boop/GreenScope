@@ -13,7 +13,7 @@ async function getPlants(searchTerm) {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/plants?search=${encodeURIComponent(searchTerm)}`
+            `/plants?search=${encodeURIComponent(searchTerm)}`
         );
         const data = await response.json();
         if (data.error) {
@@ -67,7 +67,7 @@ async function getPlants(searchTerm) {
 
             if (email) {
                 try {
-                    await fetch("http://localhost:5000/history", {
+                    await fetch("/history", {
                         method: "POST",
                         headers: {
                             "Content-Type": "application/json"
