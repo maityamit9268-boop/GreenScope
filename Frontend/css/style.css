@@ -125,6 +125,9 @@ body {
 .links {
     display: flex;
     gap: 30px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .links a {
@@ -138,6 +141,35 @@ body {
 .links a:hover {
     transform: translateY(1px);
     color: rgba(251, 249, 249, 0.655);
+}
+
+.nav-search {
+    display: flex;
+    align-items: center;
+    flex: 0 1 210px;
+    gap: 2px;
+    margin-left: auto;
+    margin-right: 18px;
+}
+
+.nav-search #plant-search {
+    width: 175px;
+    height: 27px;
+    font-size: 13px;
+}
+
+.nav-search #search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 27px;
+    width: 27px;
+    padding: 2px;
+}
+
+.nav-search #search-btn img {
+    width: 20px;
+    height: 20px;
 }
 
 .menu-toggle {
@@ -219,12 +251,12 @@ body {
     border: 1.5px solid rgb(1, 120, 1);
     border-radius: 7px;
     padding: 5px;
-    background-color: rgba(211, 210, 210, 0.539);
-    color: #101010;
+    background-color: rgba(192, 191, 191, 0.616);
+    /* color: #fffdfd; */
 }
 
 #plant-search:hover {
-    background-color: rgba(159, 159, 159, 0.655);
+    background-color: rgba(211, 208, 208, 0.646);
 }
 
 #search-btn {
@@ -320,6 +352,7 @@ body {
 
 .popular-plants {
     text-align: center;
+    position: relative;
 }
 
 .heading {
@@ -335,6 +368,34 @@ body {
     margin: 10px 15px 5px 15px;
     border-radius: 5px;
 }
+
+.backward {
+    z-index: 10;
+    position: absolute;
+    height: 60px;
+    width: 40px;
+    background-color: #d3d3d3;
+    border: none;
+    border-radius: 5px;
+    font-family: Ubuntu;
+    top: 40%;
+    left: 2%;
+
+}
+
+.forward {
+    z-index: 10;
+    position: absolute;
+    height: 60px;
+    width: 40px;
+    border: none;
+    border-radius: 5px;
+    background-color: #d3d3d3;
+    font-family: Ubuntu;
+    top: 40%;
+    right: 2%;
+}
+
 
 #pop-container {
     display: flex;
@@ -380,6 +441,7 @@ body {
 
 .search-history {
     text-align: center;
+    position: relative;
 }
 
 .search-history h2 {
@@ -528,6 +590,7 @@ body {
     border-radius: 3px;
 }
 
+
 .plant-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -636,6 +699,7 @@ body {
     font-family: Ubuntu;
     font-style: italic;
     margin-top: 15px;
+    color: rgb(0, 161, 46);
 }
 
 .plant-description p {

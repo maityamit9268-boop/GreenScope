@@ -44,6 +44,7 @@ document.querySelectorAll(".links a").forEach(link => {
 
 const popularContainer = document.getElementById("pop-container");
 
+
 // Only run home page code if elements exist
 if (popularContainer) {
     async function loadPopularPlants() {
@@ -128,6 +129,7 @@ if (popularContainer) {
         popularContainer.style.cursor = "grab";
     });
 }
+
 
 // Home page specific code - only runs if elements exist
 if (historyContainer && searchButton && imageInput && identifyBtn) {
@@ -223,6 +225,35 @@ if (historyContainer && searchButton && imageInput && identifyBtn) {
         historyContainer.style.cursor = "grab";
     });
 
+const popularForwardBtn = document.querySelector(".popular-plants .forward");
+const popularBackwardBtn = document.querySelector(".popular-plants .backward");
+const historyForwardBtn = document.querySelector(".search-history .forward");
+const historyBackwardBtn = document.querySelector(".search-history .backward");
+
+    if (popularContainer && popularForwardBtn) {
+        popularForwardBtn.addEventListener("click", () => {
+            popularContainer.scrollBy({ left: 500, behavior: "smooth" });
+        });
+    }
+
+    if (popularContainer && popularBackwardBtn) {
+        popularBackwardBtn.addEventListener("click", () => {
+            popularContainer.scrollBy({ left: -500, behavior: "smooth" });
+        });
+    }
+
+    if (historyContainer && historyForwardBtn) {
+        historyForwardBtn.addEventListener("click", () => {
+            historyContainer.scrollBy({ left: 500, behavior: "smooth" });
+        });
+    }
+
+    if (historyContainer && historyBackwardBtn) {
+        historyBackwardBtn.addEventListener("click", () => {
+            historyContainer.scrollBy({ left: -500, behavior: "smooth" });
+        });
+    }
+
     searchButton.addEventListener("click", () => {
         const searchTerm = searchInput.value.trim();
 
@@ -314,7 +345,7 @@ if (accountBtn) {
         } else if (!isLoggedIn) {
             const loginMenu = document.createElement('div');
             const loginBtn = document.createElement('button');
- 
+
             loginMenu.classList.add("loginMenu-btn");
             accountBtn.appendChild(loginMenu);
 

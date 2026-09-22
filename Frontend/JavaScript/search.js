@@ -1,6 +1,7 @@
 const plantContainer = document.getElementById("plant-container");
 const params = new URLSearchParams(window.location.search);
 const searchTerm = params.get("plant");
+
 const loader = document.getElementById("loader");
 const aboutSection = document.getElementById("about-section");
 
@@ -96,3 +97,20 @@ async function getPlants(searchTerm) {
     }
 
 }
+
+const searchButton2 = document.getElementById("search-btn");
+
+ searchButton2.addEventListener("click", () => {
+        const searchTerm = searchInput.value.trim();
+
+        if (searchTerm.length === 0) {
+            alert("Please enter a plant");
+            return;
+        }
+
+        console.log("search button clicked");
+        console.log("search term:", searchTerm);
+
+        window.location.href = `search.html?plant=${encodeURIComponent(searchTerm)}`;
+
+    });

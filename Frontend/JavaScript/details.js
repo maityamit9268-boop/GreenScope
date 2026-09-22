@@ -651,47 +651,94 @@ favoriteButton.addEventListener("click", async (event) => {
     }
 });
 
+// const seller = document.getElementById("seller-btn");
+
+// seller.addEventListener("click", () => {
+//     const existingMenu = seller.querySelector(".sellerMenu");
+//     if (existingMenu) {
+//         existingMenu.remove();
+//         return;
+//     }
+
+//     const menu = document.createElement('div');
+//     menu.classList.add("sellerMenu");
+//     seller.appendChild(menu);
+
+//     const flipkart = document.createElement('button');
+//     const amazon = document.createElement('button');
+//     const nurseryLive = document.createElement('button');
+
+//     flipkart.dataset.store = "flipkart"
+//     amazon.dataset.store = "amazon"
+//     nurseryLive.dataset.store = "nurseryLive"
+
+//     flipkart.textContent = "Flipkart"
+//     amazon.textContent = "Amazon"
+//     nurseryLive.textContent = "NurseryLive"
+
+//     menu.appendChild(flipkart);
+//     menu.appendChild(amazon);
+//     menu.appendChild(nurseryLive);
+
+//     const sellers = [flipkart, amazon, nurseryLive];
+//     const sellerUrls = {
+//         // amazon: "https://www.amazon.in/s?k=",
+//         // flipkart: "https://www.flipkart.com/search?q=",
+//         nurseryLive: "https://nurserylive.com/search?q="
+//     };
+
+//     const sellerNameOverrides = {
+//         "Fruit-salad-plant": "Monstera"
+//     };
+
+//     const sellerName =
+//         sellerNameOverrides[finalDetails.common_name] || finalDetails.common_name || plantName;
+
+//     sellers.forEach((button) => {
+//         button.addEventListener("click", (event) => {
+//             const store = event.target.dataset.store;
+//             const url = sellerUrls[store] + encodeURIComponent(sellerName);
+//             window.open(url, "_blank");
+//         })
+//     });
+// });
+
 const seller = document.getElementById("seller-btn");
 
 seller.addEventListener("click", () => {
-    const existingMenu = seller.querySelector(".sellerMenu");
-    if (existingMenu) {
-        existingMenu.remove();
+
+    if (!finalDetails) {
+        console.log("Plant data is not loaded yet.");
         return;
     }
 
-    const menu = document.createElement('div');
-    menu.classList.add("sellerMenu");
-    seller.appendChild(menu);
-
-    const flipkart = document.createElement('button');
-    const amazon = document.createElement('button');
-    const nurseryLive = document.createElement('button');
-
-    flipkart.dataset.store = "flipkart"
-    amazon.dataset.store = "amazon"
-    nurseryLive.dataset.store = "nurseryLive"
-
-    flipkart.textContent = "Flipkart"
-    amazon.textContent = "Amazon"
-    nurseryLive.textContent = "NurseryLive"
-
-    menu.appendChild(flipkart);
-    menu.appendChild(amazon);
-    menu.appendChild(nurseryLive);
-
-    const sellers = [flipkart, amazon, nurseryLive];
-    const sellerUrls = {
-        amazon: "https://www.amazon.in/s?k=",
-        flipkart: "https://www.flipkart.com/search?q=",
-        nurseryLive: "https://nurserylive.com/search?q="
+    const sellerNameOverrides = {
+        "Fruit-salad-plant": "Monstera"
     };
 
-    sellers.forEach((button) => {
-        button.addEventListener("click", (event) => {
-            const store = event.target.dataset.store;
-            const url = sellerUrls[store] + encodeURIComponent(plantName);
-            window.open(url, "_blank");
-        })
-    });
+    const sellerName =
+        sellerNameOverrides[finalDetails.common_name] ||
+        finalDetails.common_name ||
+        plantName;
+
+    const url =
+        "https://nurserylive.com/search?q=" +
+        encodeURIComponent(sellerName);
+
+    window.open(url, "_blank");
 });
+
+ searchButton.addEventListener("click", () => {
+        const searchTerm = searchInput.value.trim();
+
+        if (searchTerm.length === 0) {
+            alert("Please enter a plant");
+            return;
+        }
+
+        console.log("search button clicked");
+        console.log("search term:", searchTerm);
+
+        window.location.href = `search.html?plant=${encodeURIComponent(searchTerm)}`;
+
+    });
