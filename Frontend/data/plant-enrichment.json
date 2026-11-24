@@ -1,0 +1,577 @@
+{
+    "Dracaena trifasciata": {
+        "common_name": "Snake Plant",
+        "search_aliases": [
+            "snake plant",
+            "mother-in-law's tongue",
+            "sansevieria",
+            "saint george's sword"
+        ],
+        "growth": {
+            "description": "An evergreen perennial known for its upright, sword-shaped leaves. It is widely grown as an indoor ornamental plant.",
+            "light": "Indirect sunlight. Tolerates low-light conditions.",
+            "soil_humidity": "Allow the soil to dry between waterings.",
+            "atmospheric_humidity": "Average indoor humidity.",
+            "soil_texture": "Well-draining, sandy or loamy soil.",
+            "growth_rate": "Slow to moderate"
+        },
+        "foliage": {
+            "color": "Dark green with lighter green or yellow variegation.",
+            "texture": "Thick, stiff and leathery.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "Greenish-white",
+            "conspicuous": false
+        },
+        "fruit_or_seed": {
+            "color": "Orange-red berries",
+            "shape": "Berry"
+        },
+        "edible": false,
+        "genus": "Dracaena",
+        "rank": "Species",
+        "distribution": {
+            "native": [
+                "Tropical West Africa"
+            ]
+        }
+    },
+    "Monstera deliciosa": {
+        "common_name": "Monstera",
+        "search_aliases": [
+            "monstera",
+            "swiss cheese plant",
+            "mexican breadfruit",
+            "ceriman",
+            "fruit salad plant"
+        ],
+        "growth": {
+            "description": "Monstera deliciosa is a tropical evergreen climbing plant known for its large, glossy, heart-shaped leaves that develop distinctive splits and holes as the plant matures. It grows using aerial roots that help it attach to trees and other supports.",
+            "light": "Bright, indirect light. Avoid prolonged exposure to intense direct sunlight.",
+            "soil_humidity": "Allow the upper 2–3 inches of soil to dry before watering again.",
+            "atmospheric_humidity": "Prefers moderate to high humidity.",
+            "soil_texture": "Loose, well-draining and organic-rich soil.",
+            "growth_rate": "Moderate to fast"
+        },
+        "foliage": {
+            "color": "Dark green",
+            "texture": "Glossy, leathery and deeply lobed with natural perforations.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "White spathe surrounding a cream-coloured spadix",
+            "conspicuous": true
+        },
+        "fruit_or_seed": {
+            "color": "Green when unripe, becoming creamy yellow as it ripens.",
+            "shape": "Elongated, cone-like fruit cluster"
+        }
+    },
+    "Spathiphyllum wallisii": {
+        "common_name": "Peace Lily",
+        "search_aliases": [
+            "peace lily",
+            "white sails",
+            "spathiphyllum"
+        ],
+        "growth": {
+            "description": "Spathiphyllum wallisii is an evergreen tropical perennial commonly grown as an indoor ornamental plant. It forms dense clumps of glossy green foliage and produces distinctive white, sail-shaped spathes surrounding cream-coloured flower spikes.",
+            "light": "Bright, indirect light or partial shade. Deep shade may reduce flowering.",
+            "soil_humidity": "Keep soil consistently moist but never waterlogged.",
+            "atmospheric_humidity": "Prefers moderate to high humidity.",
+            "soil_texture": "Moisture-retentive but well-draining organic potting mix.",
+            "growth_rate": "Moderate"
+        },
+        "foliage": {
+            "color": "Dark green",
+            "texture": "Glossy, smooth and lance-shaped.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "White spathe with a cream-coloured spadix",
+            "conspicuous": true
+        },
+        "edible": false
+    },
+    "Epipremnum aureum": {
+        "common_name": "Money Plant",
+        "search_aliases": [
+            "money plant",
+            "golden pothos",
+            "pothos",
+            "devils ivy",
+            "devils vine",
+            "hunters robe",
+            "ceylon creeper",
+            "scindapsus aureus"
+        ],
+        "growth": {
+            "description": "Epipremnum aureum is an evergreen tropical climbing vine widely cultivated as an indoor ornamental plant. It is recognised by its trailing stems, aerial roots and glossy, heart-shaped leaves that often display attractive yellow or cream variegation.",
+            "light": "Bright, indirect light. Tolerates lower light conditions, although variegation may become less prominent.",
+            "soil_humidity": "Allow the upper layer of soil to dry between waterings. Avoid waterlogging.",
+            "atmospheric_humidity": "Average household humidity is generally sufficient.",
+            "soil_texture": "Loose, well-draining and aerated potting mix.",
+            "growth_rate": "Fast"
+        },
+        "foliage": {
+            "color": "Green, often displaying yellow or cream variegation.",
+            "texture": "Smooth, glossy and leathery.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "Green spathe surrounding a spadix",
+            "conspicuous": false
+        },
+        "edible": false
+    },
+    "Aloe vera": {
+        "common_name": "Aloe Vera",
+        "search_aliases": [
+            "aloe vera",
+            "aloe",
+            "medicinal aloe",
+            "true aloe"
+        ],
+        "growth": {
+            "description": "Aloe vera is a succulent perennial with thick, fleshy leaves arranged in a dense rosette. Its leaves contain a clear gel and have small teeth along their margins.",
+            "light": "Bright light with several hours of indirect or direct sunlight.",
+            "soil_humidity": "Allow the soil to dry completely between waterings.",
+            "atmospheric_humidity": "Low to average humidity.",
+            "soil_texture": "Gritty, sandy and well-draining succulent soil.",
+            "growth_rate": "Slow to moderate"
+        },
+        "foliage": {
+            "color": "Greyish green, sometimes with pale spots.",
+            "texture": "Thick, fleshy and succulent with toothed margins.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "Yellow to orange tubular flowers.",
+            "conspicuous": true
+        }
+    },
+    "Chlorophytum comosum": {
+        "common_name": "Spider Plant",
+        "search_aliases": [
+            "spider plant",
+            "ribbon plant",
+            "airplane plant",
+            "hens and chickens",
+            "spider ivy"
+        ],
+        "growth": {
+            "description": "Chlorophytum comosum is an evergreen perennial commonly grown as an indoor ornamental plant. It produces long, narrow, arching leaves and develops hanging stems bearing small plantlets.",
+            "light": "Bright, indirect light or partial shade.",
+            "soil_humidity": "Keep the soil lightly moist and allow the upper layer to dry slightly between waterings.",
+            "atmospheric_humidity": "Average household humidity.",
+            "soil_texture": "Loose, fertile and well-draining potting mix.",
+            "growth_rate": "Fast"
+        },
+        "foliage": {
+            "color": "Green, often with white or cream stripes.",
+            "texture": "Smooth, narrow and arching.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "Small white, star-shaped flowers.",
+            "conspicuous": false
+        }
+    },
+    "Zamioculcas zamiifolia": {
+        "common_name": "ZZ Plant",
+        "search_aliases": [
+            "zz plant",
+            "zanzibar gem",
+            "zuzu plant",
+            "eternity plant",
+            "aroid palm",
+            "rubber plant"
+        ],
+        "growth": {
+            "description": "Zamioculcas zamiifolia is an evergreen tropical perennial known for its thick underground rhizomes and upright stems carrying glossy, dark green leaflets. It is widely cultivated as a low-maintenance indoor ornamental plant.",
+            "light": "Bright, indirect light. Tolerates low-light conditions.",
+            "soil_humidity": "Allow the soil to dry between waterings. Avoid overwatering.",
+            "atmospheric_humidity": "Average household humidity.",
+            "soil_texture": "Well-draining, loose and aerated soil.",
+            "growth_rate": "Slow"
+        },
+        "foliage": {
+            "color": "Deep green.",
+            "texture": "Glossy, smooth and leathery.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "Cream-coloured spadix surrounded by a green spathe.",
+            "conspicuous": false
+        },
+        "edible": false
+    },
+    "Gymnadenia conopsea": {
+        "common_name": "Fragrant Orchid",
+        "search_aliases": [
+            "fragrant orchid",
+            "fragrant marsh orchid",
+            "marsh fragrant orchid"
+        ],
+        "growth": {
+            "description": "Gymnadenia conopsea is a terrestrial perennial orchid that grows from underground tubers. It produces slender stems with narrow leaves and dense spikes of fragrant pink flowers.",
+            "light": "Bright light to partial shade.",
+            "soil_texture": "Moist, well-draining soil, often found in grasslands and calcareous habitats.",
+            "growth_rate": "Moderate"
+        },
+        "foliage": {
+            "color": "Green",
+            "texture": "Narrow, elongated and lance-shaped.",
+            "leaf_retention": false
+        },
+        "flower": {
+            "color": "Pink, occasionally pinkish-white.",
+            "conspicuous": true
+        }
+    },
+    "Lavandula angustifolia": {
+        "common_name": "Lavender",
+        "search_aliases": [
+            "lavender",
+            "english lavender",
+            "common lavender",
+            "true lavender",
+            "spike lavender"
+        ],
+        "growth": {
+            "description": "Lavandula angustifolia is an aromatic evergreen shrub known for its narrow grey-green leaves and fragrant purple flower spikes. It is widely cultivated in gardens for its ornamental value and fragrance.",
+            "light": "Full sunlight.",
+            "soil_humidity": "Allow soil to dry between waterings. Tolerates dry conditions once established.",
+            "atmospheric_humidity": "Low to moderate humidity.",
+            "soil_texture": "Well-draining sandy, chalky or loamy soil.",
+            "growth_rate": "Moderate"
+        },
+        "foliage": {
+            "color": "Grey-green or silvery green.",
+            "texture": "Narrow, aromatic and slightly leathery.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "Purple to blue-violet.",
+            "conspicuous": true
+        }
+    },
+    "Helianthus annuus": {
+        "common_name": "Sunflower",
+        "search_aliases": [
+            "sunflower",
+            "common sunflower",
+            "annual sunflower",
+            "garden sunflower"
+        ],
+        "growth": {
+            "description": "Helianthus annuus is an annual flowering plant recognised by its tall upright stem and large flower heads. Its flower heads contain numerous small flowers arranged around a central disc, which produces seeds after flowering.",
+            "light": "Full sunlight.",
+            "soil_humidity": "Requires regular watering during active growth. Avoid waterlogged soil.",
+            "atmospheric_humidity": "Moderate humidity.",
+            "soil_texture": "Deep, fertile and well-draining soil.",
+            "growth_rate": "Fast"
+        },
+        "foliage": {
+            "color": "Green.",
+            "texture": "Broad, rough and slightly hairy.",
+            "leaf_retention": false
+        },
+        "flower": {
+            "color": "Yellow ray florets surrounding a brown or dark central disc.",
+            "conspicuous": true
+        },
+        "fruit_or_seed": {
+            "color": "Dark brown to black, sometimes striped.",
+            "shape": "Oval or elongated seeds."
+        }
+    },
+    "Tagetes erecta": {
+        "common_name": "African Marigold",
+        "search_aliases": [
+            "african marigold",
+            "marigold",
+            "aztec marigold",
+            "american marigold",
+            "big marigold"
+        ],
+        "growth": {
+            "description": "Tagetes erecta is an annual flowering plant with upright stems and divided foliage. It produces large, rounded flower heads in bright yellow and orange shades and is widely cultivated as an ornamental garden plant.",
+            "light": "Full sunlight.",
+            "soil_humidity": "Keep soil moderately moist while avoiding waterlogging.",
+            "atmospheric_humidity": "Average outdoor humidity.",
+            "soil_texture": "Fertile, loose and well-draining soil.",
+            "growth_rate": "Fast"
+        },
+        "foliage": {
+            "color": "Green.",
+            "texture": "Pinnately divided leaves with serrated leaflets and a distinctive aromatic scent.",
+            "leaf_retention": false
+        },
+        "flower": {
+            "color": "Yellow, golden yellow and orange.",
+            "conspicuous": true
+        },
+        "fruit_or_seed": {
+            "color": "Dark brown to black.",
+            "shape": "Slender, elongated achenes."
+        }
+    },
+    "Aglaonema commutatum": {
+        "common_name": "Aglaonema",
+        "search_aliases": [
+            "aglaonema",
+            "chinese evergreen",
+            "red aglaonema",
+            "silver evergreen",
+            "painted drop tongue"
+        ],
+        "growth": {
+            "description": "Aglaonema commutatum is a tropical evergreen perennial widely cultivated as an indoor ornamental plant. It forms compact clumps of attractive foliage, with leaves displaying patterns of green, silver, pink or red depending on the variety.",
+            "light": "Bright, indirect light or partial shade. Avoid intense direct sunlight.",
+            "soil_humidity": "Keep the soil lightly moist but allow the upper layer to dry between waterings.",
+            "atmospheric_humidity": "Prefers moderate to high humidity but tolerates average indoor conditions.",
+            "soil_texture": "Loose, fertile and well-draining organic potting mix.",
+            "growth_rate": "Moderate"
+        },
+        "foliage": {
+            "color": "Green with silver, pink or red patterns depending on the variety.",
+            "texture": "Smooth, broad and lance-shaped.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "Greenish-white spathe surrounding a white spadix.",
+            "conspicuous": false
+        },
+        "edible": false
+    },
+    "Syngonium podophyllum": {
+        "common_name": "Syngonium",
+        "search_aliases": [
+            "syngonium",
+            "arrowhead plant",
+            "arrowhead vine",
+            "american evergreen",
+            "goosefoot plant"
+        ],
+        "growth": {
+            "description": "Syngonium podophyllum is a tropical evergreen climbing or trailing plant commonly grown as an indoor ornamental. Its juvenile leaves are typically arrow-shaped, while mature foliage can become more deeply divided.",
+            "light": "Bright, indirect light. Tolerates partial shade.",
+            "soil_humidity": "Keep soil moderately moist and allow the upper layer to dry slightly between waterings.",
+            "atmospheric_humidity": "Prefers moderate to high humidity.",
+            "soil_texture": "Loose, organic-rich and well-draining potting mix.",
+            "growth_rate": "Fast"
+        },
+        "foliage": {
+            "color": "Green, sometimes with white, cream or pink variegation.",
+            "texture": "Smooth, soft and arrow-shaped when young.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "Greenish spathe surrounding a cream-coloured spadix.",
+            "conspicuous": false
+        },
+        "edible": false
+    },
+    "Dypsis lutescens": {
+        "common_name": "Areca Palm",
+        "search_aliases": [
+            "areca palm",
+            "golden cane palm",
+            "butterfly palm",
+            "yellow palm",
+            "bamboo palm"
+        ],
+        "growth": {
+            "description": "Dypsis lutescens is a tropical evergreen palm known for its multiple golden-yellow stems and graceful arching fronds. It is widely cultivated as an ornamental plant in gardens and indoor spaces.",
+            "light": "Bright, indirect light or filtered sunlight.",
+            "soil_humidity": "Keep soil lightly moist but avoid waterlogging.",
+            "atmospheric_humidity": "Prefers moderate to high humidity.",
+            "soil_texture": "Rich, loose and well-draining soil.",
+            "growth_rate": "Moderate"
+        },
+        "foliage": {
+            "color": "Bright to medium green.",
+            "texture": "Feathery, arching fronds with numerous narrow leaflets.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "Small yellow flowers.",
+            "conspicuous": false
+        },
+        "fruit_or_seed": {
+            "color": "Yellow-orange, turning dark purple or black when mature.",
+            "shape": "Small oval fruits."
+        }
+    },
+    "Crassula ovata": {
+        "common_name": "Jade Plant",
+        "search_aliases": [
+            "jade plant",
+            "money plant",
+            "friendship tree",
+            "lucky plant",
+            "money tree"
+        ],
+        "growth": {
+            "description": "Crassula ovata is a succulent evergreen shrub characterised by thick branches and fleshy oval leaves. It is commonly cultivated as an ornamental houseplant and can develop a tree-like appearance as it matures.",
+            "light": "Bright light with several hours of direct sunlight.",
+            "soil_humidity": "Allow the soil to dry completely between waterings.",
+            "atmospheric_humidity": "Low to average humidity.",
+            "soil_texture": "Gritty, sandy and well-draining succulent soil.",
+            "growth_rate": "Slow"
+        },
+        "foliage": {
+            "color": "Glossy green, sometimes with reddish leaf margins.",
+            "texture": "Thick, fleshy and smooth.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "Small white to pale pink star-shaped flowers.",
+            "conspicuous": false
+        }
+    },
+    "Ficus elastica": {
+        "common_name": "Rubber Plant",
+        "search_aliases": [
+            "rubber plant",
+            "rubber tree",
+            "rubber fig",
+            "indian rubber tree",
+            "ficus elastica"
+        ],
+        "growth": {
+            "description": "Ficus elastica is an evergreen tropical tree widely cultivated as an ornamental foliage plant. It is recognised by its large, thick and glossy leaves, which can be dark green, burgundy or variegated depending on the cultivar.",
+            "light": "Bright, indirect light. Avoid prolonged intense direct sunlight.",
+            "soil_humidity": "Allow the upper layer of soil to dry slightly between waterings.",
+            "atmospheric_humidity": "Average to moderately high humidity.",
+            "soil_texture": "Rich, loose and well-draining soil.",
+            "growth_rate": "Moderate to fast"
+        },
+        "foliage": {
+            "color": "Dark green, burgundy or variegated depending on the cultivar.",
+            "texture": "Large, thick, smooth and glossy.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "Small flowers enclosed within a specialised structure called a syconium.",
+            "conspicuous": false
+        },
+        "edible": false
+    },
+    "Ocimum tenuiflorum": {
+        "common_name": "Tulsi",
+        "search_aliases": [
+            "tulsi",
+            "holy basil",
+            "sacred basil",
+            "krishna tulsi",
+            "rama tulsi"
+        ],
+        "growth": {
+            "description": "Ocimum tenuiflorum is an aromatic perennial herb widely cultivated in South Asia. Commonly known as Tulsi or Holy Basil, it has fragrant leaves, branching stems and small flowers arranged in upright clusters.",
+            "light": "Full sunlight to partial shade.",
+            "soil_humidity": "Water regularly while allowing excess water to drain freely.",
+            "atmospheric_humidity": "Average outdoor humidity.",
+            "soil_texture": "Fertile, loose and well-draining soil.",
+            "growth_rate": "Fast"
+        },
+        "foliage": {
+            "color": "Green or purplish-green depending on the variety.",
+            "texture": "Aromatic, slightly hairy and oval-shaped with toothed margins.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "White to purplish flowers.",
+            "conspicuous": false
+        },
+        "edible": true,
+        "edible_part": [
+            "Leaves",
+            "Flowers",
+            "Seeds"
+        ]
+    },
+    "Nephrolepis exaltata": {
+        "common_name": "Boston Fern",
+        "search_aliases": [
+            "boston fern",
+            "sword fern",
+            "fishbone fern",
+            "wild boston fern"
+        ],
+        "growth": {
+            "description": "Nephrolepis exaltata is an evergreen perennial fern known for its long, arching fronds covered with numerous small leaflets. It is commonly cultivated as an ornamental plant in hanging baskets and shaded gardens.",
+            "light": "Bright, indirect light or partial shade. Avoid harsh direct sunlight.",
+            "soil_humidity": "Keep the soil consistently moist but not waterlogged.",
+            "atmospheric_humidity": "Prefers high humidity.",
+            "soil_texture": "Rich, organic and moisture-retentive but well-draining soil.",
+            "growth_rate": "Moderate to fast"
+        },
+        "foliage": {
+            "color": "Bright to medium green.",
+            "texture": "Feathery fronds with numerous small leaflets.",
+            "leaf_retention": true
+        }
+    },
+    "Aspidistra elatior": {
+        "common_name": "Cast Iron Plant",
+        "search_aliases": [
+            "cast iron plant",
+            "bar room plant",
+            "barroom plant",
+            "iron plant",
+            "aspidistra"
+        ],
+        "growth": {
+            "description": "Aspidistra elatior is an evergreen perennial known for its ability to tolerate shade and relatively low-maintenance conditions. It forms clumps of broad, dark green leaves that emerge directly from underground rhizomes.",
+            "light": "Partial shade to deep shade. Avoid strong direct sunlight.",
+            "soil_humidity": "Water moderately and allow the upper layer of soil to dry slightly between waterings.",
+            "atmospheric_humidity": "Average household humidity.",
+            "soil_texture": "Rich, loose and well-draining soil.",
+            "growth_rate": "Slow"
+        },
+        "foliage": {
+            "color": "Dark green, sometimes with cream or yellow variegation.",
+            "texture": "Broad, leathery and lance-shaped.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "Dark purple to brownish-purple.",
+            "conspicuous": false
+        }
+    },
+    "Dracaena sanderiana": {
+        "common_name": "Lucky Bamboo",
+        "search_aliases": [
+            "lucky bamboo",
+            "friendship bamboo",
+            "water bamboo",
+            "chinese water bamboo",
+            "ribbon plant",
+            "sanders dracaena"
+        ],
+        
+        "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dracaena%20sanderiana.jpg",
+
+        "growth": {
+            "description": "Dracaena sanderiana is an evergreen tropical shrub widely cultivated as an indoor ornamental plant. It is recognised by its slender, segmented green stems and attractive lance-shaped leaves. Its stems are often trained into spiral, braided and curved shapes.",
+            "light": "Bright, indirect light or partial shade. Avoid harsh direct sunlight.",
+            "soil_humidity": "Keep soil moderately moist without allowing waterlogging. Can also grow in chlorine-free water.",
+            "atmospheric_humidity": "Average to moderately high humidity.",
+            "soil_texture": "Loose, fertile and well-draining loamy soil.",
+            "growth_rate": "Slow"
+        },
+        "foliage": {
+            "color": "Bright green to grey-green, with some varieties displaying white or yellow stripes.",
+            "texture": "Smooth, narrow and lance-shaped.",
+            "leaf_retention": true
+        },
+        "flower": {
+            "color": "Small white flowers arranged in clusters.",
+            "conspicuous": false
+        },
+        "edible": false
+    }
+}

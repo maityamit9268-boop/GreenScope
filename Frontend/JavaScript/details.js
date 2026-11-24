@@ -5,6 +5,46 @@ const loader = document.getElementById("loader");
 const ultraSection = document.getElementById("ultra-section");
 const aboutSection = document.getElementById("about-section");
 
+function mergeMissing(apiData, localData) {
+
+    if (
+        apiData === null ||
+        apiData === undefined ||
+        apiData === ""
+    ) {
+        return localData;
+    }
+
+    if (
+        Array.isArray(apiData) &&
+        apiData.length === 0
+    ) {
+        return localData;
+    }
+
+    if (
+        typeof apiData === "object" &&
+        !Array.isArray(apiData) &&
+        typeof localData === "object" &&
+        localData !== null &&
+        !Array.isArray(localData)
+    ) {
+
+        const merged = { ...localData };
+
+        for (const key in apiData) {
+            merged[key] = mergeMissing(
+                apiData[key],
+                localData[key]
+            );
+        }
+
+        return merged;
+    }
+
+    return apiData;
+}
+
 async function loadPlantDetails() {
     loader.style.display = "block";
     aboutSection.style.display = "none";
@@ -25,6 +65,38 @@ async function loadPlantDetails() {
         }
 
         finalDetails = details.data;
+
+        // Load locally curated plant information
+        const enrichmentResponse = await fetch(
+            "data/plant-enrichment.json"
+        );
+
+        const enrichmentData = await enrichmentResponse.json();
+
+        // Match using scientific name
+        const localPlant =
+            enrichmentData[finalDetails.scientific_name];
+
+        // Merge local information without overwriting API data
+        if (localPlant) {
+
+            finalDetails = mergeMissing(
+                finalDetails,
+                localPlant
+            );
+            // Prioritise curated edible information
+            if (localPlant.edible !== undefined) {
+                finalDetails.edible = localPlant.edible;
+            }
+
+            if (localPlant.edible_part !== undefined) {
+                finalDetails.edible_part = localPlant.edible_part;
+            }
+
+            finalDetails.common_name = localPlant.common_name;
+        }
+
+
         await syncFavoriteState();
 
         // ===============================
@@ -304,11 +376,6 @@ async function loadPlantDetails() {
         // ===============================
 
         const growth = finalDetails.growth || {};
-
-        setField(
-            "growth-description",
-            growth.description
-        );
 
         setField(
             "light",
@@ -728,17 +795,28 @@ seller.addEventListener("click", () => {
     window.open(url, "_blank");
 });
 
- searchButton.addEventListener("click", () => {
-        const searchTerm = searchInput.value.trim();
+searchButton.addEventListener("click", () => {
+    const searchTerm = searchInput.value.trim();
 
-        if (searchTerm.length === 0) {
-            alert("Please enter a plant");
-            return;
-        }
+    if (searchTerm.length === 0) {
+        alert("Please enter a plant");
+        return;
+    }
 
-        console.log("search button clicked");
-        console.log("search term:", searchTerm);
+    console.log("search button clicked");
+    console.log("search term:", searchTerm);
 
-        window.location.href = `search.html?plant=${encodeURIComponent(searchTerm)}`;
+    window.location.href = `search.html?plant=${encodeURIComponent(searchTerm)}`;
 
-    });
+});
+
+const applogo = document.getElementById("logo");
+const webname = document.getElementById("webname");
+
+applogo.addEventListener("click", () => {
+    window.location.href = "index.html";
+});
+
+webname.addEventListener("click", () => {
+    window.location.href = "index.html";
+});

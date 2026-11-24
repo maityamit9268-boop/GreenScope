@@ -849,6 +849,7 @@ body {
     text-align: center;
     padding: 40px;
     font-family: Signika;
+   
 }
 
 .spinner {
@@ -865,6 +866,23 @@ body {
     to {
         transform: rotate(360deg);
     }
+}
+
+.identifyfbtn {
+    position: relative;
+}
+
+.identify-loader {
+    display: none;
+    position: absolute;
+    top: 79%;
+    left: 40%;
+    transform: translateX(-50%);
+    text-align: center;
+    padding: 15px;
+    font-family: Signika;
+    z-index: 10;
+    white-space: nowrap;
 }
 
 /* auth.html */

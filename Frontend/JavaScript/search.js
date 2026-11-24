@@ -2,6 +2,9 @@ const plantContainer = document.getElementById("plant-container");
 const params = new URLSearchParams(window.location.search);
 const searchTerm = params.get("plant");
 
+const applogo = document.getElementById("logo");
+const webname = document.getElementById("webname");
+
 const loader = document.getElementById("loader");
 const aboutSection = document.getElementById("about-section");
 
@@ -114,3 +117,21 @@ const searchButton2 = document.getElementById("search-btn");
         window.location.href = `search.html?plant=${encodeURIComponent(searchTerm)}`;
 
     });
+
+    const searchInput2 = document.getElementById("plant-search");
+    
+
+    searchInput2.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        searchButton2.click();
+    }
+});
+
+applogo.addEventListener("click", () => {
+    window.location.href = "index.html";
+});
+
+webname.addEventListener("click", () => {
+    window.location.href = "index.html";
+});

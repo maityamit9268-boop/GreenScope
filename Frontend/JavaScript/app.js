@@ -225,10 +225,10 @@ if (historyContainer && searchButton && imageInput && identifyBtn) {
         historyContainer.style.cursor = "grab";
     });
 
-const popularForwardBtn = document.querySelector(".popular-plants .forward");
-const popularBackwardBtn = document.querySelector(".popular-plants .backward");
-const historyForwardBtn = document.querySelector(".search-history .forward");
-const historyBackwardBtn = document.querySelector(".search-history .backward");
+    const popularForwardBtn = document.querySelector(".popular-plants .forward");
+    const popularBackwardBtn = document.querySelector(".popular-plants .backward");
+    const historyForwardBtn = document.querySelector(".search-history .forward");
+    const historyBackwardBtn = document.querySelector(".search-history .backward");
 
     if (popularContainer && popularForwardBtn) {
         popularForwardBtn.addEventListener("click", () => {
@@ -269,6 +269,12 @@ const historyBackwardBtn = document.querySelector(".search-history .backward");
 
     });
 
+    searchInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            searchButton.click();
+        }
+    });
 
     imageInput.addEventListener("change", () => {
         const file = imageInput.files[0];
@@ -288,28 +294,53 @@ const historyBackwardBtn = document.querySelector(".search-history .backward");
             return;
         }
 
-        const formData = new FormData();
-        formData.append("image", file);
+        const identifyLoader = document.getElementById("identify-loader");
 
-        const response = await fetch("/identify", {
-            method: "POST",
-            body: formData
-        });
+        identifyLoader.style.display = "block";
+        identifyBtn.disabled = true;
 
-        const result = await response.json();
-        console.log("Identification result:", result);
-        if (!result.identified) {
-            alert("Plant could not be identified");
-            return;
+        try {
+
+            const formData = new FormData();
+            formData.append("image", file);
+
+            const response = await fetch("/identify", {
+                method: "POST",
+                body: formData
+            });
+
+
+
+            const result = await response.json();
+            if (!response.ok) {
+                throw new Error(
+                    result.error || "Plant identification failed"
+                );
+            }
+            console.log("Identification result:", result);
+
+            if (!result.identified) {
+                alert("Plant could not be identified");
+                return;
+            }
+
+            const plantQuery = result.slug || result.scientificName;
+            window.location.href = `details.html?plant=${encodeURIComponent(plantQuery)}`;
+
+            console.log(result);
+
         }
+        catch (error) {
+            console.error("Plant identification error:", error);
+            alert(error.message);
 
-        const plantQuery = result.slug || result.scientificName;
-        window.location.href = `details.html?plant=${encodeURIComponent(plantQuery)}`;
-
-        console.log(result);
+        } finally {
+            identifyLoader.style.display = "none";
+            identifyBtn.disabled = false;
+        }
     });
-}
 
+};
 // Account button works on ALL pages
 if (accountBtn) {
     accountBtn.addEventListener("click", () => {

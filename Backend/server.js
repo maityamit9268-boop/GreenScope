@@ -38,20 +38,84 @@ app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on port ${PORT}`);
 });
 
+const plantEnrichment = JSON.parse(
+    fs.readFileSync(
+        path.join(__dirname, "../Frontend/data/plant-enrichment.json"),
+        "utf8"
+    )
+);
+
+// ===============================
+// PLANT SEARCH HELPERS
+// ===============================
+
+function normalizePlantName(name) {
+    return String(name || "")
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, " ");
+}
+
+function findLocalPlant(searchTerm) {
+
+    const normalizedSearch = normalizePlantName(searchTerm);
+
+    for (const scientificName in plantEnrichment) {
+
+        const plant = plantEnrichment[scientificName];
+
+        const possibleNames = [
+            scientificName,
+            plant.common_name,
+            ...(plant.search_aliases || [])
+        ];
+
+        const matched = possibleNames.some(name =>
+            normalizePlantName(name) === normalizedSearch
+        );
+
+        if (matched) {
+            return {
+                scientificName,
+                plant
+            };
+        }
+    }
+
+    return null;
+}
+
 app.get("/plants", async (req, res) => {
+
     const searchTerm = req.query.search;
+
     console.log("Backend received:", searchTerm);
 
     try {
+
+        // Check our local dataset first
+        const localMatch = findLocalPlant(searchTerm);
+
+        // Decide what to search on Trefle
+        const trefleSearchTerm = localMatch
+            ? localMatch.scientificName
+            : searchTerm;
+
         apiCalls++;
+
         console.log("Trefle API calls:", apiCalls);
 
         const response = await fetch(
-            `https://trefle.io/api/v1/species/search?q=${encodeURIComponent(searchTerm)}&token=${trefleToken}`
+            `https://trefle.io/api/v1/species/search?q=${encodeURIComponent(trefleSearchTerm)}&token=${trefleToken}`
         );
 
         if (!response.ok) {
-            console.log("Trefle search request failed:", response.status);
+
+            console.log(
+                "Trefle search request failed:",
+                response.status
+            );
+
             return res.status(response.status).json({
                 error: true,
                 message: "Could not search plants"
@@ -59,11 +123,43 @@ app.get("/plants", async (req, res) => {
         }
 
         const data = await response.json();
-        console.log("Trefle search results:", data);
-        res.json(data);
+
+        let plants = data.data || [];
+
+        // If we matched a local plant,
+        // retain only the exact scientific-name match
+        if (localMatch) {
+
+            plants = plants.filter(plant =>
+                normalizePlantName(plant.scientific_name) ===
+                normalizePlantName(localMatch.scientificName)
+            );
+
+        }
+
+        // Attach curated common names to matching results
+        plants = plants.map(plant => {
+            const enrichment = plantEnrichment[plant.scientific_name];
+
+            if (enrichment) {
+                return {
+                    ...plant,
+                    common_name: enrichment.common_name || plant.common_name,
+                    image_url: plant.image_url || enrichment.image_url
+                };
+            }
+
+            return plant;
+        });
+
+        res.json({
+            ...data,
+            data: plants
+        });
 
     } catch (error) {
-        console.log(error);
+
+        console.log("Plant search error:", error);
 
         res.status(500).json({
             error: true,
@@ -184,7 +280,8 @@ app.post("/identify", upload.single("image"), async (req, res) => {
             plantNetUrl,
             {
                 method: "POST",
-                body: form
+                body: form,
+                signal: AbortSignal.timeout(30000)
             }
         );
 
@@ -202,7 +299,7 @@ app.post("/identify", upload.single("image"), async (req, res) => {
             console.log("Confidence level is too low");
 
             return res.status(400).json({
-                error: "Plant could not be identified"   
+                error: "Plant could not be identified"
             });
         }
 
@@ -576,7 +673,7 @@ app.get("/history", async (req, res) => {
 
 app.get("/popular-plants", async (req, res) => {
     try {
-        const plants =  await PopularPlant.find();
+        const plants = await PopularPlant.find();
 
         res.json(plants);
 

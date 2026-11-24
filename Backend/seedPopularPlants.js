@@ -21,7 +21,7 @@ mongoose.connect(process.env.MONGODB_URI)
     },
     {
         plantId: "62427",
-        name: "Monstera deliciosa",
+        name: "Monstera",
         scientificName: "Monstera deliciosa",
         imageUrl: "https://bs.plantnet.org/image/o/a3a043c163463e4cf1941e473a134700ed327d84"
     },
@@ -33,7 +33,7 @@ mongoose.connect(process.env.MONGODB_URI)
     },
     {
         plantId: "205737",
-        name: "Ribbon plant",
+        name: "Spider plant",
         scientificName: "Chlorophytum comosum",
         imageUrl: "https://bs.plantnet.org/image/o/b8a8307ca3ae5e12cf13458c88b343d951dbb0f4"
     },
@@ -57,7 +57,7 @@ mongoose.connect(process.env.MONGODB_URI)
     },
     {
         plantId: "252749",
-        name: "Devil's-ivy",
+        name: "Money Plant",
         scientificName: "Epipremnum aureum",
         imageUrl: "https://bs.plantnet.org/image/o/5b26070f9c1e29609e0ff022a7411b9b02bb6c16"
     },
@@ -69,7 +69,7 @@ mongoose.connect(process.env.MONGODB_URI)
     },
     {
         plantId: "20106",
-        name: "African marigold",
+        name: "African Marigold",
         scientificName: "Tagetes erecta",
         imageUrl: "https://bs.plantnet.org/image/o/131ea9453e712152185915dc0a205272ebe15285"
     }
