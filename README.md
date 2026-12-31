@@ -9,16 +9,8 @@ uploading an image. It combines a responsive frontend with a
 Node.js/Express backend, MongoDB for user-related data, and external
 plant APIs.
 
-```{=html}
-<p align="center">
-```
-`<a href="https://greenscope-8zmh.onrender.com">`{=html}Live
-Demo`</a>`{=html} ·
-`<a href="https://github.com/maityamit9268-boop/GreenScope">`{=html}GitHub
-Repository`</a>`{=html}
-```{=html}
-</p>
-```
+ Live Demo - "https://greenscope-8zmh.onrender.com"
+ GitHub Repository - "https://github.com/maityamit9268-boop/GreenScope">
 
 ------------------------------------------------------------------------
 
@@ -163,13 +155,7 @@ take a little time to respond after being idle.
 
 ------------------------------------------------------------------------
 
-```{=html}
-<p align="center">
-```
 Made with 🌱 and a lot of debugging.
-```{=html}
-</p>
-```
 
 ## Screenshots
 
