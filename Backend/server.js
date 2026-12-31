@@ -1,7 +1,7 @@
 require("dotenv").config({ override: true });
 const mongoose = require("mongoose");
 
-const perenualKey = process.env.PERENUAL_API_KEY;
+// const perenualKey = process.env.PERENUAL_API_KEY;
 const plantnetKey = process.env.PLANTNET_API_KEY;
 const trefleToken = process.env.TREFLE_TOKEN;
 
@@ -24,10 +24,10 @@ app.use(express.json());
 
 mongoose.connect(process.env.MONGODB_URI)
     .then(() => {
-        console.log("🔥 MONGOOSE CONNECTED!");
+        console.log("MONGOOSE CONNECTED!");
     })
     .catch((error) => {
-        console.error("❌ MONGOOSE ERROR:");
+        console.error("MONGOOSE ERROR:");
         console.error("name:", error.name);
         console.error("message:", error.message);
     });
